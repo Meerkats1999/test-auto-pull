@@ -1,0 +1,26 @@
+name: Create Pull Request
+
+on:
+  push:
+    branches:
+      - test
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: test
+          title: "Merge test into main"
+          body: |
+            This pull request was created automatically after a push to the `test` branch.
+          labels: automated
