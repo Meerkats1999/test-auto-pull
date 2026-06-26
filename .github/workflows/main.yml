@@ -1,4 +1,4 @@
-name: Create Pull Request
+name: Open PR from test to main
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - test
 
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
 
 jobs:
@@ -14,13 +14,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - uses: actions/checkout@v4
+
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: main
-          branch: test
-          title: "Merge test into main"
-          body: |
-            This pull request was created automatically after a push to the `test` branch.
-          labels: automated
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --base main \
+            --head test \
+            --title "Merge test into main" \
+            --body "Auto-created PR after push to test branch" || true
